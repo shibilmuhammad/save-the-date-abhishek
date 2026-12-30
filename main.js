@@ -365,6 +365,23 @@
     handleOpenInvitation();
   });
 
+  // Scroll-down cue: smoothly scrolls into Section 2 and hides once scrolling starts
+  const scrollDownCue = document.getElementById('scrollDownCue');
+  if (scrollDownCue) {
+    scrollDownCue.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const target = document.getElementById('sectionTwo');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    const onScrollCueToggle = () => {
+      sceneFrame.classList.toggle('has-scrolled', window.scrollY > 40);
+    };
+    window.addEventListener('scroll', onScrollCueToggle, { passive: true });
+  }
+
   // Allow tapping or clicking anywhere on the closed-door opening screen
   const coverOverlay = document.getElementById('coverOverlay');
   if (coverOverlay) {
