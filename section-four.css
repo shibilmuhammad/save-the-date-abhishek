@@ -1,0 +1,461 @@
+/* ==========================================================================
+   FOURTH SECTION — "The Wedding" (Schedule & Venue Directions)
+   Self-contained styles; does not alter Sections 1, 2, or 3 internals.
+   ========================================================================== */
+
+.wedding-section {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  margin-top: -1px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #1c0703;
+  scroll-snap-align: start;
+}
+
+.wedding-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 72% at 50% 48%, rgba(164, 96, 28, 0.24) 0%, rgba(68, 22, 6, 0.68) 48%, rgba(20, 6, 2, 0.97) 100%),
+    linear-gradient(180deg, #1c0803 0%, #1a0602 52%, #240805 100%);
+}
+
+/* Portrait stage matching Sections 1, 2 & 3 */
+.wedding-stage {
+  position: relative;
+  width: min(100vw, calc(100dvh * 942 / 1670));
+  min-height: 100dvh;
+  container-type: inline-size;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background:
+    radial-gradient(ellipse 88% 42% at 50% 18%, rgba(255, 250, 238, 0.85) 0%, rgba(247, 239, 224, 0) 72%),
+    radial-gradient(ellipse 90% 45% at 50% 92%, rgba(226, 198, 152, 0.34) 0%, rgba(246, 239, 226, 0) 70%),
+    linear-gradient(180deg, #f3e8d4 0%, #f8f2e6 18%, #f5ece0 70%, #efe0c6 100%);
+  box-shadow:
+    0 0 0 1px rgba(196, 146, 58, 0.16),
+    0 24px 80px rgba(0, 0, 0, 0.72),
+    0 0 120px rgba(178, 108, 30, 0.16);
+}
+
+@media (max-width: 768px), (max-aspect-ratio: 4 / 5) {
+  .wedding-stage {
+    width: 100vw;
+    min-height: 100dvh;
+    box-shadow: none;
+  }
+}
+
+/* Subtle top woven-gold divider band tying cleanly out of Section 3's parchment */
+.wedding-top-border {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 18px;
+  flex-shrink: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(166, 116, 34, 0.18) 0px,
+      rgba(166, 116, 34, 0.18) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(124, 72, 24, 0.34) 0%,
+      rgba(176, 128, 52, 0.18) 45%,
+      rgba(246, 239, 226, 0) 100%
+    );
+  border-top: 1px solid rgba(139, 92, 22, 0.35);
+}
+
+/* Whisper-subtle corner banana/temple accents (pure inline SVG, ultra-lightweight) */
+.wedding-corner {
+  position: absolute;
+  top: 0;
+  width: 22cqw;
+  max-width: 112px;
+  height: auto;
+  z-index: 1;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.wedding-corner--left {
+  left: -2cqw;
+}
+
+.wedding-corner--right {
+  right: -2cqw;
+  transform: scaleX(-1);
+}
+
+/* Subtle bottom woven border mirroring the Kerala parchment stationery */
+.wedding-bottom-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 90% at 50% 100%, rgba(196, 146, 62, 0.22) 0%, rgba(196, 146, 62, 0) 70%),
+    linear-gradient(180deg, rgba(239, 224, 198, 0) 0%, rgba(198, 152, 82, 0.2) 100%);
+}
+
+/* ==========================================================================
+   Main Content Stack
+   ========================================================================== */
+
+.wedding-content {
+  position: relative;
+  z-index: 3;
+  width: 88%;
+  padding: 6.5cqw 0 11cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Smooth staggered scroll-reveal */
+.w-reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  will-change: opacity, transform;
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--w-delay, 0s);
+}
+
+.w-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Header block */
+.w-title {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 9cqw, 48px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: 0.015em;
+  color: #5b3822;
+}
+
+.w-subtitle {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(13px, 3.35cqw, 16.5px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.44;
+  color: #70523c;
+  max-width: 84%;
+  text-wrap: balance;
+  margin-top: 2cqw;
+}
+
+.w-location-label {
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(8px, 2cqw, 10px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8c6a43;
+  margin-top: 5cqw;
+}
+
+.w-location-name {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(20px, 5.2cqw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #461b18;
+  margin-top: 0.6cqw;
+}
+
+/* ==========================================================================
+   Schedule Timeline Card (2-column date + event card layout matching ref #1)
+   ========================================================================== */
+
+.w-schedule-card {
+  width: 100%;
+  margin-top: 5.5cqw;
+  padding: 3.4cqw 3.4cqw;
+  border-radius: 18px;
+  border: 1px solid rgba(176, 126, 42, 0.26);
+  background: rgba(255, 251, 244, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    0 12px 34px rgba(68, 34, 14, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 2.8cqw;
+}
+
+.w-schedule-row {
+  display: grid;
+  grid-template-columns: 18cqw 1fr;
+  align-items: stretch;
+  gap: 2.8cqw;
+}
+
+.w-date-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-right: 2.4cqw;
+  border-right: 1px solid rgba(166, 116, 34, 0.26);
+}
+
+.w-day-num {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(24px, 6.8cqw, 34px);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  color: #3f1515;
+}
+
+.w-month {
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(8.5px, 2.2cqw, 11px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #7c5625;
+  margin-top: 0.8cqw;
+}
+
+.w-weekday {
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(6.5px, 1.55cqw, 8px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #8f7256;
+  margin-top: 0.8cqw;
+}
+
+.w-event-box {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 3.4cqw 3.8cqw;
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(247, 240, 226, 0.92) 0%, rgba(241, 231, 212, 0.88) 100%);
+  border: 1px solid rgba(166, 116, 34, 0.16);
+  text-align: left;
+}
+
+.w-event-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 7.4cqw;
+  height: 7.4cqw;
+  min-width: 28px;
+  min-height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(166, 116, 34, 0.1);
+  color: #96661f;
+}
+
+.w-event-icon svg {
+  width: 56%;
+  height: 56%;
+}
+
+.w-event-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9cqw;
+  min-width: 0;
+}
+
+.w-event-name {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(16px, 4.35cqw, 21px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #3f1515;
+}
+
+.w-event-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2cqw;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(12.5px, 3.1cqw, 15px);
+  font-weight: 500;
+  color: #6b432c;
+}
+
+.w-event-time svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: #96661f;
+}
+
+.w-row-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(166, 116, 34, 0) 0%,
+    rgba(166, 116, 34, 0.25) 20%,
+    rgba(166, 116, 34, 0.25) 80%,
+    rgba(166, 116, 34, 0) 100%
+  );
+}
+
+/* ==========================================================================
+   Venue Cards with "GET DIRECTIONS" Buttons (matches ref #2)
+   ========================================================================== */
+
+.w-venues {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3.6cqw;
+  margin-top: 4.4cqw;
+}
+
+.w-venue-card {
+  width: 100%;
+  padding: 5.4cqw 5cqw 5cqw;
+  border-radius: 18px;
+  border: 1px solid rgba(176, 126, 42, 0.26);
+  background: rgba(255, 251, 244, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    0 12px 34px rgba(68, 34, 14, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.w-venue-eyebrow {
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(8px, 2cqw, 10px);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8c6a43;
+}
+
+.w-venue-name {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(20px, 5.4cqw, 27px);
+  font-weight: 600;
+  line-height: 1.16;
+  color: #3f1515;
+  margin-top: 1.6cqw;
+  text-wrap: balance;
+}
+
+.w-venue-address {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(12.5px, 3.15cqw, 15.5px);
+  font-weight: 500;
+  line-height: 1.42;
+  color: #6b432c;
+  max-width: 90%;
+  margin-top: 1.6cqw;
+  text-wrap: balance;
+}
+
+.w-venue-address svg {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 4px;
+  vertical-align: -2px;
+  color: #96661f;
+}
+
+.w-venue-ml-date {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(11.5px, 2.85cqw, 14px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #8b5e20;
+  margin-top: 1.2cqw;
+  text-wrap: balance;
+}
+
+.w-directions-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  width: 86%;
+  max-width: 280px;
+  min-height: 40px;
+  margin-top: 4cqw;
+  padding: 2.5cqw 5cqw;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #742117 0%, #5c1811 100%);
+  border: 1px solid rgba(202, 152, 66, 0.35);
+  color: #fcf5e7;
+  text-decoration: none;
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(9.5px, 2.3cqw, 11.5px);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 22px rgba(72, 20, 14, 0.26);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.w-directions-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.w-directions-btn:hover,
+.w-directions-btn:focus-visible {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(72, 20, 14, 0.34);
+  outline: none;
+}
+
+.w-directions-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ==========================================================================
+   Reduced Motion Preference
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .w-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

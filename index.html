@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2d0b03" />
+  <title>Abhishek &amp; Dr. Meenakshi — Wedding Invitation</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233e1010'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23d4a24c' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d4a24c'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="With the blessings of our families, Abhishek J Prasad and Dr. Meenakshi Babu invite you to their wedding ceremony on Sunday, 24 January 2027 at Grand Arena Convention Centre, Ettumanoor, Kottayam."
+  />
+
+  <!-- Preload critical visual layers so transition has zero blank frame -->
+  <link rel="preload" as="image" href="assets/door-closed.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/foreground.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/background.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/couple-temple.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/blessings-bg.webp" type="image/webp" />
+
+  <!-- Editorial wedding typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="section-two.css" />
+  <link rel="stylesheet" href="section-three.css" />
+  <link rel="stylesheet" href="section-four.css" />
+  <link rel="stylesheet" href="remaining-sections.css" />
+  <link rel="stylesheet" href="music.css" />
+</head>
+<body>
+  <main class="invitation-viewport" aria-label="Wedding invitation opening">
+    <!-- Ambient atmospheric backdrop for desktop / wide screens -->
+    <div class="ambient-backdrop" aria-hidden="true"></div>
+
+    <!-- Single unified 9:16 coordinate stage shared by closed doors, video, layers & typography -->
+    <section
+      class="scene-frame"
+      id="sceneFrame"
+      data-state="closed"
+      aria-label="Temple doorway wedding invitation for Abhishek J Prasad and Dr. Meenakshi Babu"
+    >
+      <!-- Seamless top/bottom extensions for tall mobile aspect ratios (e.g. 9:19.5) -->
+      <div class="frame-extension frame-extension--top" aria-hidden="true"></div>
+      <div class="frame-extension frame-extension--bottom" aria-hidden="true"></div>
+
+      <!-- Layer A: Door-opening video (sits at closed frame 0 until user clicks Open Invitation) -->
+      <div class="video-layer" id="videoLayer">
+        <img
+          class="door-poster"
+          id="doorPoster"
+          src="assets/door-closed.webp"
+          alt="Ornate closed Kerala temple doors"
+          width="1080"
+          height="1920"
+          decoding="sync"
+          fetchpriority="high"
+          draggable="false"
+        />
+        <video
+          class="door-video"
+          id="doorVideo"
+          src="assets/opening-doors.mp4"
+          poster="assets/door-closed.webp"
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          disablepictureinpicture
+          aria-hidden="true"
+        ></video>
+      </div>
+
+      <!-- Layer B: Complete inner temple scene (sky + mandap + wedding typography + foreground arch).
+           Clipped cleanly from 0% to 100% height to match the horizontal split video doors,
+           so the open temple entrance and couple's names sit right behind the sliding doors! -->
+      <div class="inner-stage" id="innerStage">
+        <div class="sky-backdrop" aria-hidden="true"></div>
+        <div class="sunlight-glow" aria-hidden="true"></div>
+
+        <!-- Subtle sunlit horizon haze to blend cleanly behind the mandap edges during zoom -->
+        <div class="horizon-haze" aria-hidden="true"></div>
+
+        <!-- Background layer: inner temple wedding mandap, steps, lamps & gopuram -->
+        <div class="layer-wrap layer-wrap--bg" id="layerBg">
+          <img
+            src="assets/background.webp"
+            alt="Traditional Kerala temple wedding mandap decorated with banana trees, golden lamps, and jasmine garlands"
+            width="941"
+            height="1671"
+            decoding="sync"
+            draggable="false"
+          />
+        </div>
+
+        <!-- HTML Wedding Typography (already present behind the doors!) -->
+        <div class="invite-copy" id="inviteCopy">
+          <p class="copy-quote">
+            &ldquo;Together, With love<br />
+            With hearts full of love<br />
+            and the blessings of our families&rdquo;
+          </p>
+
+          <h1 class="couple-names">
+            <span class="couple-name">Abhishek J Prasad</span>
+            <span class="couple-weds">Weds</span>
+            <span class="couple-name">Dr. Meenakshi Babu</span>
+          </h1>
+
+          <!-- Live wedding countdown: shows bare numbers first, then rounded cards gently appear -->
+          <div
+            class="countdown"
+            id="weddingCountdown"
+            role="timer"
+            aria-live="off"
+            aria-label="Countdown to the wedding ceremony on 24 January 2027 at 11:00 AM IST"
+          >
+            <div class="countdown-item" style="--cd-delay: 0s;">
+              <span class="countdown-value" id="cdDays">00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-item" style="--cd-delay: 0.08s;">
+              <span class="countdown-value" id="cdHours">00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-item" style="--cd-delay: 0.16s;">
+              <span class="countdown-value" id="cdMinutes">00</span>
+              <span class="countdown-label">Min</span>
+            </div>
+            <div class="countdown-item" style="--cd-delay: 0.24s;">
+              <span class="countdown-value" id="cdSeconds">00</span>
+              <span class="countdown-label">Sec</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Foreground layer: ornate golden temple entrance, pillars, open doors, jasmine toran -->
+        <div class="layer-wrap layer-wrap--fg" id="layerFg">
+          <img
+            src="assets/foreground.webp"
+            alt=""
+            width="941"
+            height="1671"
+            decoding="sync"
+            draggable="false"
+            aria-hidden="true"
+          />
+        </div>
+      </div>
+
+      <!-- Layer D: Closed-door welcome overlay & Open Invitation CTA (matches ref #1) -->
+      <div class="cover-overlay" id="coverOverlay">
+        <div class="cover-scrim" aria-hidden="true"></div>
+        <div class="cover-content">
+          <div class="cover-ornament" aria-hidden="true">
+            <span class="cover-line"></span>
+            <span class="cover-diamond"></span>
+            <span class="cover-line"></span>
+          </div>
+
+          <p class="cover-eyebrow">With all our hearts</p>
+          <p class="cover-title">You are invited</p>
+          <p class="cover-subtitle">to celebrate with us</p>
+          <p class="cover-date">
+            <span>24</span>
+            <span class="cover-dot" aria-hidden="true">&middot;</span>
+            <span>01</span>
+            <span class="cover-dot" aria-hidden="true">&middot;</span>
+            <span>2027</span>
+          </p>
+
+          <button
+            type="button"
+            class="open-btn"
+            id="openInvitationBtn"
+            aria-label="Open wedding invitation doors"
+          >
+            Open Invitation
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECOND SECTION — "With Grateful Hearts" (self-contained) -->
+  <section class="grateful-section" id="sectionTwo" aria-label="With Grateful Hearts">
+    <div class="grateful-ambient" aria-hidden="true"></div>
+
+    <div class="grateful-stage">
+      <div class="grateful-bg" aria-hidden="true">
+        <img
+          src="assets/couple-temple.webp"
+          alt="Bride and groom standing close beside an intricately carved Kerala temple pillar in warm golden light"
+          width="942"
+          height="1670"
+          decoding="async"
+          draggable="false"
+        />
+      </div>
+
+      <div class="grateful-vignette" aria-hidden="true"></div>
+      <div class="grateful-glow-burst" aria-hidden="true"></div>
+
+      <!-- Confetti canvas sits BEHIND the card (z-index: 3) so message text stays crisp & readable -->
+      <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+      <!-- Upper editorial title above the couple (keeps heads & sunbeams clear) -->
+      <div class="grateful-header">
+        <p class="grateful-eyebrow">A moment made complete by you</p>
+        <h2 class="grateful-title">With Grateful Hearts</h2>
+      </div>
+
+      <div class="grateful-card-wrap">
+        <div
+          class="open-card"
+          id="openMessageCard"
+          role="button"
+          tabindex="0"
+          aria-expanded="false"
+          aria-controls="gratefulMessage"
+          aria-label="Open a message for you"
+        >
+          <!-- Initial compact card face -->
+          <div class="open-card__front" aria-hidden="false">
+            <span class="open-card__title">Open</span>
+            <span class="open-card__subtitle">A message for you</span>
+          </div>
+
+          <!-- Expanded message card face (fades in smoothly after tap) -->
+          <div class="open-card__message" id="gratefulMessage" aria-hidden="true">
+            <p class="msg-heading">A moment made complete by you</p>
+            <div class="msg-ornament" aria-hidden="true">
+              <span class="msg-line"></span>
+              <span class="msg-diamond"></span>
+              <span class="msg-line"></span>
+            </div>
+            <p class="msg-body">
+              Some moments become memories because of the people who share them. As we step into this beautiful new chapter, it would mean the world to have you beside us &mdash; blessing our beginning, sharing our joy, and making our celebration complete.
+            </p>
+            <p class="msg-closing">With love and gratitude</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THIRD SECTION — "With the Blessings of Our Families" (self-contained) -->
+  <section class="blessings-section" id="sectionThree" aria-label="With the Blessings of Our Families">
+    <div class="blessings-ambient" aria-hidden="true"></div>
+
+    <div class="blessings-stage">
+      <div class="blessings-bg" aria-hidden="true">
+        <img
+          src="assets/blessings-bg.webp"
+          alt=""
+          width="756"
+          height="1344"
+          decoding="async"
+          draggable="false"
+        />
+      </div>
+      <div class="blessings-wash" aria-hidden="true"></div>
+      <div class="blessings-top-blend" aria-hidden="true"></div>
+
+      <div class="blessings-content">
+        <p class="b-eyebrow b-reveal" style="--b-delay: 0.05s;">With the blessings of</p>
+        <h2 class="b-title b-reveal" style="--b-delay: 0.14s;">Our Families</h2>
+
+        <div class="b-ornament b-reveal" style="--b-delay: 0.22s;" aria-hidden="true">
+          <span class="b-line"></span>
+          <span class="b-diamond"></span>
+          <span class="b-line"></span>
+        </div>
+
+        <p class="b-intro b-reveal" style="--b-delay: 0.28s;">
+          &ldquo;We cordially invite your gracious presence along with your family for the wedding ceremony of our son&rdquo;
+        </p>
+
+        <!-- Groom -->
+        <div class="b-person b-reveal" style="--b-delay: 0.36s;">
+          <p class="b-role">The Groom</p>
+          <p class="b-name">Abhishek J Prasad</p>
+          <div class="b-ornament b-ornament--sm" aria-hidden="true">
+            <span class="b-line"></span>
+            <span class="b-diamond"></span>
+            <span class="b-line"></span>
+          </div>
+          <p class="b-relation">Son of</p>
+          <p class="b-parents">Mr. L. JayaPrasad &amp; Mrs. Bindu JayaPrasad</p>
+          <p class="b-hometown">Jaya Nivas, Anad, Nedumangad, Thiruvananthapuram &ndash; 695541</p>
+
+          <div class="b-grandparents">
+            <p class="b-gp-label">Grandparents</p>
+            <p class="b-gp-entry">
+              Late K. Lekshmana Panicker &amp; Late K. Chandramathy<br />
+              <span>Chillamood, Karikkakam.</span>
+            </p>
+            <p class="b-gp-entry">
+              Late K. Viswambaran &amp; Late D. Vimala<br />
+              <span>Velikkakom, Anad.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- "And" divider -->
+        <div class="b-and-divider b-reveal" style="--b-delay: 0.46s;" aria-hidden="true">
+          <span class="b-and-line"></span>
+          <span class="b-and-word">And</span>
+          <span class="b-and-line b-and-line--right"></span>
+        </div>
+
+        <!-- Bride -->
+        <div class="b-person b-reveal" style="--b-delay: 0.56s;">
+          <p class="b-role">The Bride</p>
+          <p class="b-name">Dr. Meenakshi Babu</p>
+          <div class="b-ornament b-ornament--sm" aria-hidden="true">
+            <span class="b-line"></span>
+            <span class="b-diamond"></span>
+            <span class="b-line"></span>
+          </div>
+          <p class="b-relation">Daughter of</p>
+          <p class="b-parents">Mr. B. Babu &amp; Mrs. S. Mini</p>
+          <p class="b-hometown">Chaithram, Chaithanya Nagar, Perumbavoor P.O., Ernakulam &ndash; 683542</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOURTH SECTION — "The Wedding" (Schedule & Venue Directions) -->
+  <section class="wedding-section" id="sectionFour" aria-label="The Wedding Schedule and Venues">
+    <div class="wedding-ambient" aria-hidden="true"></div>
+
+    <div class="wedding-stage">
+      <div class="wedding-top-border" aria-hidden="true"></div>
+
+      <!-- Subtle decorative Kerala leaf sprigs -->
+      <svg class="wedding-corner wedding-corner--left" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M-8 6 C24 12, 52 28, 72 64 C40 52, 16 32, -8 6 Z" fill="#6f8440" />
+        <path d="M18 -6 C42 12, 58 34, 62 66 C42 42, 26 22, 18 -6 Z" fill="#8fa052" />
+        <path d="M-6 28 C20 34, 42 48, 56 76 C30 68, 10 52, -6 28 Z" fill="#5e7233" />
+      </svg>
+      <svg class="wedding-corner wedding-corner--right" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M-8 6 C24 12, 52 28, 72 64 C40 52, 16 32, -8 6 Z" fill="#6f8440" />
+        <path d="M18 -6 C42 12, 58 34, 62 66 C42 42, 26 22, 18 -6 Z" fill="#8fa052" />
+        <path d="M-6 28 C20 34, 42 48, 56 76 C30 68, 10 52, -6 28 Z" fill="#5e7233" />
+      </svg>
+
+      <div class="wedding-bottom-glow" aria-hidden="true"></div>
+
+      <div class="wedding-content">
+        <h2 class="w-title w-reveal" style="--w-delay: 0.04s;">The Wedding</h2>
+        <p class="w-subtitle w-reveal" style="--w-delay: 0.12s;">
+          Sunday, 24 January 2027 &middot; 1202 Makaram 10
+        </p>
+
+        <p class="w-location-label w-reveal" style="--w-delay: 0.18s;">Location</p>
+        <p class="w-location-name w-reveal" style="--w-delay: 0.22s;">Ettumanoor, Kottayam</p>
+
+        <!-- Schedule Timeline Card -->
+        <div class="w-schedule-card w-reveal" style="--w-delay: 0.3s;">
+          <!-- Row 1: Starting from residence -->
+          <div class="w-schedule-row">
+            <div class="w-date-col">
+              <span class="w-day-num">24</span>
+              <span class="w-month">JAN</span>
+              <span class="w-weekday">SUNDAY</span>
+            </div>
+            <div class="w-event-box">
+              <span class="w-event-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10.5L12 3l9 7.5" />
+                  <path d="M5 9.5V20h14V9.5" />
+                  <path d="M9.5 20v-6h5v6" />
+                </svg>
+              </span>
+              <div class="w-event-info">
+                <p class="w-event-name">Starting from Residence</p>
+                <p class="w-event-time">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                  <span>5:30 AM</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-row-divider" aria-hidden="true"></div>
+
+          <!-- Row 2: Wedding Ceremony (Muhurtham) -->
+          <div class="w-schedule-row">
+            <div class="w-date-col">
+              <span class="w-day-num">24</span>
+              <span class="w-month">JAN</span>
+              <span class="w-weekday">SUNDAY</span>
+            </div>
+            <div class="w-event-box">
+              <span class="w-event-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18" />
+                  <path d="M5 21V11l7-6 7 6v10" />
+                  <path d="M9 21v-5a3 3 0 0 1 6 0v5" />
+                  <path d="M12 2v3" />
+                </svg>
+              </span>
+              <div class="w-event-info">
+                <p class="w-event-name">Muhurtham</p>
+                <p class="w-event-time">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                  <span>11:00 AM to 12:00 Noon</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-row-divider" aria-hidden="true"></div>
+
+          <!-- Row 3: Wedding Reception -->
+          <div class="w-schedule-row">
+            <div class="w-date-col">
+              <span class="w-day-num">26</span>
+              <span class="w-month">JAN</span>
+              <span class="w-weekday">TUESDAY</span>
+            </div>
+            <div class="w-event-box">
+              <span class="w-event-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+                  <path d="M19 15l.7 2.1L22 18l-2.3.9L19 21l-.7-2.1L16 18l2.3-.9L19 15z" />
+                </svg>
+              </span>
+              <div class="w-event-info">
+                <p class="w-event-name">Wedding Reception</p>
+                <p class="w-event-time">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                  <span>5:00 PM to 9:00 PM</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Venue Cards -->
+        <div class="w-venues">
+          <!-- Wedding Venue -->
+          <article class="w-venue-card w-reveal" style="--w-delay: 0.4s;">
+            <p class="w-venue-eyebrow">Wedding Venue</p>
+            <h3 class="w-venue-name">Grand Arena<br />Convention Centre</h3>
+            <p class="w-venue-address">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Ettumanoor, Kottayam</span>
+            </p>
+            <p class="w-venue-ml-date">1202 Makaram 10 &middot; Muhurtham: 11:00 AM to 12:00 Noon</p>
+            <a
+              class="w-directions-btn"
+              href="https://www.google.com/maps/search/?api=1&query=Grand+Arena+Convention+Centre+Ettumanoor+Kottayam+Kerala"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11" />
+              </svg>
+              <span>Get Directions</span>
+            </a>
+          </article>
+
+          <!-- Reception Venue -->
+          <article class="w-venue-card w-reveal" style="--w-delay: 0.5s;">
+            <p class="w-venue-eyebrow">Reception Venue</p>
+            <h3 class="w-venue-name">Girideepam<br />Convention Centre</h3>
+            <p class="w-venue-address">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Mar Ivanios Vidhya Nagar, Nalanchira, Thiruvananthapuram</span>
+            </p>
+            <p class="w-venue-ml-date">Tuesday, 26 January 2027 &middot; 5:00 PM to 9:00 PM</p>
+            <a
+              class="w-directions-btn"
+              href="https://www.google.com/maps/search/?api=1&query=Girideepam+Convention+Centre+Nalanchira+Thiruvananthapuram+Kerala"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11" />
+              </svg>
+              <span>Get Directions</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIFTH SECTION — "The Reception" (Evening Burgundy & Antique Gold) -->
+  <section class="reception-section" id="sectionFive" aria-label="The Reception">
+    <div class="section-ambient" aria-hidden="true"></div>
+
+    <div class="reception-stage">
+      <div class="reception-bg" aria-hidden="true">
+        <img
+          src="assets/reception-bg.webp"
+          alt=""
+          width="756"
+          height="1344"
+          decoding="async"
+          draggable="false"
+        />
+      </div>
+      <div class="reception-scrim" aria-hidden="true"></div>
+      <div class="reception-top-blend" aria-hidden="true"></div>
+
+      <div class="reception-content">
+        <h2 class="rec-title r-reveal" style="--r-delay: 0.05s;">The Reception</h2>
+        <p class="rec-subtitle r-reveal" style="--r-delay: 0.14s;">
+          An evening of joy, dinner and celebration as we begin our new chapter.
+        </p>
+
+        <p class="rec-eyebrow r-reveal" style="--r-delay: 0.2s;">Join us in</p>
+        <p class="rec-city r-reveal" style="--r-delay: 0.25s;">Thiruvananthapuram</p>
+
+        <div class="rec-event-row r-reveal" style="--r-delay: 0.32s;">
+          <div class="rec-date-pill">
+            <span class="rec-day-num">26</span>
+            <span class="rec-month">JAN</span>
+            <span class="rec-weekday">TUESDAY</span>
+          </div>
+          <div class="rec-event-card">
+            <span class="rec-event-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+                <path d="M19 15l.7 2.1L22 18l-2.3.9L19 21l-.7-2.1L16 18l2.3-.9L19 15z" />
+              </svg>
+            </span>
+              <div class="rec-event-info">
+                <p class="rec-event-name">Wedding Reception</p>
+                <p class="rec-event-time">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                  <span>5:00 PM to 9:00 PM</span>
+                </p>
+              </div>
+          </div>
+        </div>
+
+        <div class="rec-venue r-reveal" style="--r-delay: 0.42s;">
+          <p class="rec-venue-label">Venue</p>
+          <h3 class="rec-venue-name">Girideepam Convention Centre</h3>
+          <p class="rec-venue-address">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Mar Ivanios Vidhya Nagar, Nalanchira, Thiruvananthapuram</span>
+          </p>
+          <a
+            class="rec-directions-btn"
+            href="https://www.google.com/maps/search/?api=1&query=Girideepam+Convention+Centre+Nalanchira+Thiruvananthapuram+Kerala"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 11 22 2 13 21 11 13 3 11" />
+            </svg>
+            <span>Get Directions</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIXTH SECTION — "Your Guest Guide" (Swipeable Travel & Kerala Card Deck) -->
+  <section class="guide-section" id="sectionSix" aria-label="Your Guest Guide">
+    <div class="section-ambient" aria-hidden="true"></div>
+
+    <div class="guide-stage">
+      <div class="guide-header r-reveal" style="--r-delay: 0.06s;">
+        <p class="guide-eyebrow">Thoughtfully prepared for you</p>
+        <h2 class="guide-title">Your Guest Guide</h2>
+        <p class="guide-subtitle">
+          Everything you need to arrive with ease and explore the beauty of God&rsquo;s Own Country.
+        </p>
+      </div>
+
+      <div class="guide-carousel r-reveal" id="guideCarousel" style="--r-delay: 0.16s;" role="region" aria-roledescription="carousel" aria-label="Travel guide cards">
+        <div class="guide-track" id="guideTrack">
+          <!-- Slide 1: Hero Travel Card -->
+          <article class="guide-card guide-card--hero">
+            <div class="guide-card-bg" aria-hidden="true">
+              <img
+                src="assets/kerala-guide-bg.webp"
+                alt=""
+                width="756"
+                height="1344"
+                decoding="async"
+                draggable="false"
+              />
+            </div>
+            <div class="guide-card-wash" aria-hidden="true"></div>
+            <div class="guide-card-body">
+              <p class="gc-eyebrow">Getting Here</p>
+              <p class="gc-hero-script">Travel to</p>
+              <h3 class="gc-hero-city">Kottayam</h3>
+              <span class="gc-badge">Wedding Special</span>
+            </div>
+            <div class="guide-card-footer">
+              <span>Destination</span>
+              <span>Kottayam &middot; Kerala</span>
+            </div>
+          </article>
+
+          <!-- Slide 2: By Air -->
+          <article class="guide-card">
+            <div class="guide-card-body">
+              <p class="gc-eyebrow">By Air</p>
+              <h3 class="gc-title">Nearest Airports</h3>
+              <ul class="gc-list">
+                <li>
+                  <strong>Cochin International Airport (COK)</strong>
+                  <span>Approx. 80 km (~2 hrs) to Grand Arena Convention Centre, Ettumanoor, Kottayam. Pre-paid taxis &amp; cabs available 24/7.</span>
+                </li>
+                <li>
+                  <strong>Trivandrum International Airport (TRV)</strong>
+                  <span>Approx. 10 km (~25 mins) to Girideepam Convention Centre, Nalanchira for the Reception.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="guide-card-footer">
+              <span>Flights</span>
+              <span>COK &middot; TRV</span>
+            </div>
+          </article>
+
+          <!-- Slide 3: By Rail -->
+          <article class="guide-card">
+            <div class="guide-card-body">
+              <p class="gc-eyebrow">By Rail</p>
+              <h3 class="gc-title">Railway Stations</h3>
+              <ul class="gc-list">
+                <li>
+                  <strong>Kottayam Railway Station (KTYM)</strong>
+                  <span>Approx. 11 km (~20 mins) from Grand Arena Convention Centre, Ettumanoor.</span>
+                </li>
+                <li>
+                  <strong>Thiruvananthapuram Central (TVC)</strong>
+                  <span>Approx. 7 km (~20 mins) from Girideepam Convention Centre, Nalanchira.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="guide-card-footer">
+              <span>Rail</span>
+              <span>KTYM &middot; TVC</span>
+            </div>
+          </article>
+
+          <!-- Slide 4: Explore Nearby -->
+          <article class="guide-card">
+            <div class="guide-card-body">
+              <p class="gc-eyebrow">Explore Kerala</p>
+              <h3 class="gc-title">Nearby Places</h3>
+              <ul class="gc-list">
+                <li>
+                  <strong>Ettumanoor Mahadeva Temple</strong>
+                  <span>Historic 16th-century temple renowned for its exquisite murals and sacred golden flagstaff.</span>
+                </li>
+                <li>
+                  <strong>Kumarakom Backwaters</strong>
+                  <span>Serene Vembanad Lake houseboats and lush paddy fields, ~25 mins from Kottayam.</span>
+                </li>
+                <li>
+                  <strong>Padmanabhaswamy Temple</strong>
+                  <span>Iconic Dravidian landmark in the heart of Thiruvananthapuram.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="guide-card-footer">
+              <span>Local Guide</span>
+              <span>Kerala</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="guide-controls r-reveal" style="--r-delay: 0.24s;">
+        <div class="guide-dots" role="tablist" aria-label="Travel guide pages">
+          <button type="button" class="guide-dot is-active" aria-label="Overview" aria-selected="true"></button>
+          <button type="button" class="guide-dot" aria-label="Airports" aria-selected="false"></button>
+          <button type="button" class="guide-dot" aria-label="Railway Stations" aria-selected="false"></button>
+          <button type="button" class="guide-dot" aria-label="Nearby Places" aria-selected="false"></button>
+        </div>
+        <span class="guide-hint">Swipe to explore</span>
+        <div class="guide-arrows">
+          <button type="button" class="guide-arrow" id="guidePrev" aria-label="Previous card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="M11 6l-6 6 6 6" />
+            </svg>
+          </button>
+          <button type="button" class="guide-arrow" id="guideNext" aria-label="Next card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEVENTH SECTION — "Thank You" Closing Footer -->
+  <section class="thankyou-section" id="sectionSeven" aria-label="Thank You">
+    <div class="section-ambient" aria-hidden="true"></div>
+
+    <div class="thankyou-stage">
+      <div class="ty-top-rule" aria-hidden="true"></div>
+
+      <div class="ty-content">
+        <svg class="ty-heart r-reveal" style="--r-delay: 0.05s;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+        <p class="ty-eyebrow r-reveal" style="--r-delay: 0.12s;">With warm regards</p>
+        <h2 class="ty-title r-reveal" style="--r-delay: 0.2s;">Thank You</h2>
+        <p class="ty-message r-reveal" style="--r-delay: 0.28s;">
+          &ldquo;Your gracious presence will be the greatest blessing as we celebrate this joyous new beginning together.&rdquo;
+        </p>
+        <p class="ty-signoff r-reveal" style="--r-delay: 0.36s;">Abhinand J Prasad, Aleena J Prasad &amp; Abhinav. R</p>
+        <span class="ty-family-pill r-reveal" style="--r-delay: 0.44s;">Abhishek J Prasad &amp; Dr. Meenakshi Babu</span>
+      </div>
+
+      <footer class="ty-footer">
+        Made with <span class="ty-footer-heart" aria-hidden="true">&hearts;</span> by Invitegram
+      </footer>
+    </div>
+  </section>
+
+  <!-- Background Wedding Music & Floating Toggle -->
+  <audio id="bgMusic" src="assets/background-music.mp3" preload="auto" loop></audio>
+  <button
+    type="button"
+    class="music-toggle"
+    id="musicToggle"
+    aria-label="Play background music"
+    aria-pressed="false"
+  >
+    <span class="music-bar music-bar--1" aria-hidden="true"></span>
+    <span class="music-bar music-bar--2" aria-hidden="true"></span>
+    <span class="music-bar music-bar--3" aria-hidden="true"></span>
+  </button>
+
+  <script src="main.js" defer></script>
+  <script src="section-two.js" defer></script>
+  <script src="section-three.js" defer></script>
+  <script src="section-four.js" defer></script>
+  <script src="remaining-sections.js" defer></script>
+  <script src="music.js" defer></script>
+</body>
+</html>
