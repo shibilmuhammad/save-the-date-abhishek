@@ -14,6 +14,8 @@
   overflow: hidden;
   background-color: #1c0703;
   scroll-snap-align: start;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100dvh;
 }
 
 .wedding-ambient {
@@ -142,6 +144,7 @@
 .w-reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  will-change: auto;
 }
 
 /* Header block */

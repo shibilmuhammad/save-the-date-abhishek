@@ -42,8 +42,6 @@
   <link rel="preload" as="image" href="assets/door-closed.webp" type="image/webp" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/foreground.webp" type="image/webp" />
   <link rel="preload" as="image" href="assets/background.webp" type="image/webp" />
-  <link rel="preload" as="image" href="assets/couple-temple.webp" type="image/webp" />
-  <link rel="preload" as="image" href="assets/blessings-bg.webp" type="image/webp" />
 
   <!-- Editorial wedding typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -546,6 +544,7 @@
           alt=""
           width="756"
           height="1344"
+          loading="lazy"
           decoding="async"
           draggable="false"
         />
@@ -637,6 +636,7 @@
                 alt=""
                 width="756"
                 height="1344"
+                loading="lazy"
                 decoding="async"
                 draggable="false"
               />
@@ -779,7 +779,7 @@
   </section>
 
   <!-- Background Wedding Music & Floating Toggle -->
-  <audio id="bgMusic" src="assets/background-music.mp3" preload="auto" loop></audio>
+  <audio id="bgMusic" src="assets/background-music.mp3" preload="metadata" loop></audio>
   <button
     type="button"
     class="music-toggle"

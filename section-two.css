@@ -315,7 +315,7 @@ body.section-two-ready .invitation-viewport .scene-frame::after {
   /* Hidden before Section 2 enters viewport */
   opacity: 0;
   transform: translate3d(0, 14px, 0) scale(0.9);
-  will-change: opacity, transform, width, padding, box-shadow;
+  will-change: opacity, transform;
   transition:
     opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
@@ -338,7 +338,6 @@ body.section-two-ready .invitation-viewport .scene-frame::after {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
   transition-delay: 0.32s, 0.32s, 0s, 0s, 0s;
-  animation: cardGoldenGlow 3.8s ease-in-out 1.3s infinite;
 }
 
 @keyframes cardGoldenGlow {
