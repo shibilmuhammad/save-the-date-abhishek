@@ -144,7 +144,8 @@
 .rec-featured-badge {
   display: inline-block;
   padding: 1.4cqw 4.2cqw;
-  margin-bottom: 3.4cqw;
+  margin-top: -8cqw;
+  margin-bottom: 10cqw;
   border-radius: 999px;
   border: 1px solid rgba(232, 195, 110, 0.48);
   background: rgba(96, 14, 18, 0.52);
