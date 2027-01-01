@@ -401,98 +401,84 @@
         <p class="w-location-label w-reveal" style="--w-delay: 0.18s;">Location</p>
         <p class="w-location-name w-reveal" style="--w-delay: 0.22s;">Ettumanoor, Kottayam</p>
 
-        <!-- Schedule Timeline Card -->
+        <!-- Single Unified Schedule Card for 24 January 2027 -->
         <div class="w-schedule-card w-reveal" style="--w-delay: 0.3s;">
-          <!-- Row 1: Starting from residence -->
-          <div class="w-schedule-row">
+          <div class="w-schedule-group">
             <div class="w-date-col">
               <span class="w-day-num">24</span>
               <span class="w-month">JAN</span>
               <span class="w-weekday">SUNDAY</span>
             </div>
-            <div class="w-event-box">
-              <span class="w-event-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 10.5L12 3l9 7.5" />
-                  <path d="M5 9.5V20h14V9.5" />
-                  <path d="M9.5 20v-6h5v6" />
-                </svg>
-              </span>
-              <div class="w-event-info">
-                <p class="w-event-name">Starting from Residence</p>
-                <p class="w-event-time">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v5l3 2" />
+
+            <div class="w-events-stack">
+              <!-- 1. Starting from Residence -->
+              <div class="w-event-box">
+                <span class="w-event-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5L12 3l9 7.5" />
+                    <path d="M5 9.5V20h14V9.5" />
+                    <path d="M9.5 20v-6h5v6" />
                   </svg>
-                  <span>5:30 AM</span>
-                </p>
+                </span>
+                <div class="w-event-info">
+                  <p class="w-event-name">Starting from Residence</p>
+                  <p class="w-event-time">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    <span>5:30 AM</span>
+                  </p>
+                </div>
               </div>
-            </div>
-          </div>
 
-          <div class="w-row-divider" aria-hidden="true"></div>
-
-          <!-- Row 2: Wedding Ceremony (Muhurtham) -->
-          <div class="w-schedule-row">
-            <div class="w-date-col">
-              <span class="w-day-num">24</span>
-              <span class="w-month">JAN</span>
-              <span class="w-weekday">SUNDAY</span>
-            </div>
-            <div class="w-event-box">
-              <span class="w-event-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 21h18" />
-                  <path d="M5 21V11l7-6 7 6v10" />
-                  <path d="M9 21v-5a3 3 0 0 1 6 0v5" />
-                  <path d="M12 2v3" />
-                </svg>
-              </span>
-              <div class="w-event-info">
-                <p class="w-event-name">Muhurtham</p>
-                <p class="w-event-time">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v5l3 2" />
+              <!-- 2. Wedding Reception (Food & Celebration) -->
+              <div class="w-event-box">
+                <span class="w-event-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                    <path d="M7 2v20" />
+                    <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
                   </svg>
-                  <span>11:00 AM to 12:00 Noon</span>
-                </p>
+                </span>
+                <div class="w-event-info">
+                  <p class="w-event-name">Wedding Reception</p>
+                  <p class="w-event-time">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    <span>10:00 AM</span>
+                  </p>
+                </div>
               </div>
-            </div>
-          </div>
 
-          <div class="w-row-divider" aria-hidden="true"></div>
-
-          <!-- Row 3: Wedding Reception -->
-          <div class="w-schedule-row">
-            <div class="w-date-col">
-              <span class="w-day-num">26</span>
-              <span class="w-month">JAN</span>
-              <span class="w-weekday">TUESDAY</span>
-            </div>
-            <div class="w-event-box">
-              <span class="w-event-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
-                  <path d="M19 15l.7 2.1L22 18l-2.3.9L19 21l-.7-2.1L16 18l2.3-.9L19 15z" />
-                </svg>
-              </span>
-              <div class="w-event-info">
-                <p class="w-event-name">Wedding Reception</p>
-                <p class="w-event-time">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v5l3 2" />
+              <!-- 3. Muhurtham -->
+              <div class="w-event-box">
+                <span class="w-event-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18" />
+                    <path d="M5 21V11l7-6 7 6v10" />
+                    <path d="M9 21v-5a3 3 0 0 1 6 0v5" />
+                    <path d="M12 2v3" />
                   </svg>
-                  <span>5:00 PM to 9:00 PM</span>
-                </p>
+                </span>
+                <div class="w-event-info">
+                  <p class="w-event-name">Muhurtham</p>
+                  <p class="w-event-time">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    <span>11:00 AM to 12:00 Noon</span>
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Venue Cards -->
+        <!-- Wedding Venue Card -->
         <div class="w-venues">
           <!-- Wedding Venue -->
           <article class="w-venue-card w-reveal" style="--w-delay: 0.4s;">
@@ -509,31 +495,6 @@
             <a
               class="w-directions-btn"
               href="https://www.google.com/maps/search/?api=1&query=Grand+Arena+Convention+Centre+Ettumanoor+Kottayam+Kerala"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="3 11 22 2 13 21 11 13 3 11" />
-              </svg>
-              <span>Get Directions</span>
-            </a>
-          </article>
-
-          <!-- Reception Venue -->
-          <article class="w-venue-card w-reveal" style="--w-delay: 0.5s;">
-            <p class="w-venue-eyebrow">Reception Venue</p>
-            <h3 class="w-venue-name">Girideepam<br />Convention Centre</h3>
-            <p class="w-venue-address">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span>Mar Ivanios Vidhya Nagar, Nalanchira, Thiruvananthapuram</span>
-            </p>
-            <p class="w-venue-ml-date">Tuesday, 26 January 2027 &middot; 5:00 PM to 9:00 PM</p>
-            <a
-              class="w-directions-btn"
-              href="https://www.google.com/maps/search/?api=1&query=Girideepam+Convention+Centre+Nalanchira+Thiruvananthapuram+Kerala"
               target="_blank"
               rel="noopener noreferrer"
             >
