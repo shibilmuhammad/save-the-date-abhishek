@@ -116,7 +116,8 @@ body.section-two-ready .invitation-viewport .scene-frame::after {
 
 @media (max-width: 768px), (max-aspect-ratio: 4 / 5) {
   .grateful-stage {
-    width: 100vw;
+    width: 100%;
+    max-width: 100%;
     height: 100dvh;
     aspect-ratio: auto;
     box-shadow: none;
@@ -196,6 +197,8 @@ body.section-two-ready .invitation-viewport .scene-frame::after {
 }
 
 .grateful-eyebrow {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   font-size: clamp(8.5px, 2.25cqw, 11.5px);
   font-weight: 500;
@@ -207,6 +210,8 @@ body.section-two-ready .invitation-viewport .scene-frame::after {
 }
 
 .grateful-title {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   font-size: clamp(30px, 8.8cqw, 46px);
   font-weight: 500;

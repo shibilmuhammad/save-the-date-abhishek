@@ -17,8 +17,6 @@
   overflow: hidden;
   background-color: #1c0703;
   scroll-snap-align: start;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 100dvh;
 }
 
 .section-ambient {
@@ -49,16 +47,16 @@
 @media (max-width: 768px), (max-aspect-ratio: 4 / 5) {
   .reception-stage,
   .thankyou-stage {
-    width: 100vw;
+    width: 100%;
+    max-width: 100%;
     box-shadow: none;
   }
 }
 
-/* Shared staggered scroll-reveal */
+/* Shared staggered scroll-reveal (no permanent will-change to avoid iOS Safari glyph clipping) */
 .r-reveal {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
-  will-change: opacity, transform;
   transition:
     opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
@@ -68,7 +66,6 @@
 .r-reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  will-change: auto;
 }
 
 /* ==========================================================================
@@ -155,10 +152,12 @@
 }
 
 .rec-title {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-size: clamp(38px, 11.2cqw, 62px);
+  font-size: clamp(34px, 10.6cqw, 62px);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: 1.06;
   letter-spacing: 0.015em;
   color: #fbf0d5;
   text-shadow:
@@ -167,14 +166,15 @@
 }
 
 .rec-subtitle {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   font-size: clamp(14px, 3.65cqw, 18px);
   font-style: italic;
   font-weight: 400;
   line-height: 1.46;
   color: rgba(246, 230, 196, 0.92);
-  max-width: 86%;
-  text-wrap: balance;
+  max-width: 92%;
   margin-top: 2.2cqw;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
 }
@@ -210,6 +210,8 @@
 }
 
 .rec-eyebrow {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   font-size: clamp(8.5px, 2.1cqw, 10.5px);
   font-weight: 500;
@@ -220,10 +222,12 @@
 }
 
 .rec-city {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-size: clamp(24px, 6.4cqw, 34px);
+  font-size: clamp(22px, 6.2cqw, 34px);
   font-weight: 500;
-  line-height: 1.16;
+  line-height: 1.18;
   color: #fdf6e6;
   margin-top: 0.9cqw;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
@@ -283,6 +287,7 @@
 .rec-event-card {
   display: flex;
   align-items: center;
+  min-width: 0;
   gap: 3.4cqw;
   padding: 5.2cqw 4.8cqw;
   border-radius: 17px;
@@ -320,6 +325,7 @@
 .rec-event-info {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 1.1cqw;
 }
 
@@ -353,34 +359,63 @@
   position: relative;
   width: 100%;
   margin-top: 6.5cqw;
-  padding: 6.2cqw 5.5cqw 5.8cqw;
+  padding: 6.4cqw 5.5cqw 5.8cqw;
   border-radius: 20px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  background:
-    radial-gradient(ellipse 85% 58% at 50% 24%, rgba(232, 186, 88, 0.2) 0%, rgba(120, 22, 26, 0) 68%),
-    linear-gradient(168deg, rgba(112, 18, 22, 0.78) 0%, rgba(56, 7, 10, 0.88) 56%, rgba(82, 12, 16, 0.82) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(242, 206, 122, 0.62);
+  background-color: #36070a;
+  border: 1px solid rgba(242, 206, 122, 0.68);
   box-shadow:
-    0 20px 44px rgba(0, 0, 0, 0.48),
-    0 0 38px rgba(232, 186, 88, 0.24),
+    0 22px 48px rgba(0, 0, 0, 0.52),
+    0 0 42px rgba(232, 186, 88, 0.28),
     inset 0 1px 0 rgba(255, 236, 182, 0.36);
+}
+
+.rec-venue-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.rec-venue-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  transform: scale(1.09);
+  filter: blur(1.8px) brightness(0.88) saturate(1.12);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.rec-venue-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 86% 60% at 50% 42%, rgba(72, 12, 16, 0.3) 0%, rgba(44, 6, 9, 0.62) 74%, rgba(30, 4, 6, 0.8) 100%),
+    linear-gradient(180deg, rgba(46, 7, 10, 0.46) 0%, rgba(42, 6, 9, 0.3) 40%, rgba(32, 4, 6, 0.78) 100%);
 }
 
 .rec-venue::after {
   content: '';
   position: absolute;
   inset: 6px;
+  z-index: 3;
   border-radius: 15px;
-  border: 1px solid rgba(242, 206, 122, 0.24);
+  border: 1px solid rgba(242, 206, 122, 0.32);
   pointer-events: none;
 }
 
 .rec-venue-header {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -394,14 +429,14 @@
   background: linear-gradient(
     90deg,
     rgba(240, 204, 120, 0) 0%,
-    rgba(240, 204, 120, 0.65) 100%
+    rgba(240, 204, 120, 0.72) 100%
   );
 }
 
 .rec-venue-rule:last-child {
   background: linear-gradient(
     90deg,
-    rgba(240, 204, 120, 0.65) 0%,
+    rgba(240, 204, 120, 0.72) 0%,
     rgba(240, 204, 120, 0) 100%
   );
 }
@@ -412,47 +447,57 @@
   font-weight: 600;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: #f4d38a;
+  color: #f6d892;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
   white-space: nowrap;
 }
 
 .rec-venue-name {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  padding-inline: 0.14em;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-size: clamp(27px, 7.2cqw, 38px);
+  font-size: clamp(25px, 7cqw, 38px);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: 0.015em;
   color: #fae3a8;
-  background: linear-gradient(180deg, #fff5d8 0%, #f1cb78 55%, #d6a242 100%);
+  background: linear-gradient(180deg, #fff8e2 0%, #f3cf7e 56%, #d9a646 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-top: 2.6cqw;
-  filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 3px 16px rgba(0, 0, 0, 0.78));
 }
 
 .rec-venue-divider {
+  position: relative;
+  z-index: 2;
   width: 24%;
   height: 1px;
   margin: 3.4cqw 0 2.8cqw;
   background: linear-gradient(
     90deg,
     rgba(240, 204, 120, 0) 0%,
-    rgba(240, 204, 120, 0.72) 50%,
+    rgba(240, 204, 120, 0.78) 50%,
     rgba(240, 204, 120, 0) 100%
   );
 }
 
 .rec-venue-address {
+  position: relative;
+  z-index: 2;
   display: block;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   font-size: clamp(13.5px, 3.4cqw, 16.5px);
   font-weight: 500;
   line-height: 1.44;
-  color: rgba(250, 236, 206, 0.94);
+  color: rgba(255, 244, 220, 0.96);
   max-width: 92%;
   text-wrap: balance;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.82);
 }
 
 .rec-venue-address svg {
@@ -465,6 +510,8 @@
 }
 
 .rec-directions-btn {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -567,6 +614,8 @@
 }
 
 .ty-eyebrow {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   font-size: clamp(8px, 2cqw, 10px);
   font-weight: 500;
@@ -576,27 +625,32 @@
 }
 
 .ty-title {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-size: clamp(34px, 9.6cqw, 52px);
+  font-size: clamp(32px, 9.4cqw, 52px);
   font-weight: 500;
-  line-height: 1.08;
+  line-height: 1.1;
   color: #2f231b;
   margin-top: 1.8cqw;
 }
 
 .ty-message {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   font-size: clamp(13.5px, 3.55cqw, 17px);
   font-style: italic;
   font-weight: 500;
   line-height: 1.56;
   color: #5f4532;
-  max-width: 90%;
-  text-wrap: balance;
+  max-width: 94%;
   margin-top: 4cqw;
 }
 
 .ty-signoff {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   font-size: clamp(15px, 4cqw, 19.5px);
   font-weight: 600;

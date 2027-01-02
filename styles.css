@@ -57,7 +57,8 @@ body {
 
 .invitation-viewport {
   position: relative;
-  width: 100vw;
+  width: 100%;
+  max-width: 100%;
   height: 100dvh;
   display: flex;
   align-items: center;
@@ -96,7 +97,8 @@ body {
 /* On mobile & portrait/compact viewports, fill 100% edge-to-edge with zero empty bars */
 @media (max-width: 768px), (max-aspect-ratio: 4 / 5) {
   .scene-frame {
-    width: 100vw;
+    width: 100%;
+    max-width: 100%;
     height: 100dvh;
     aspect-ratio: auto;
     box-shadow: none;
@@ -112,28 +114,35 @@ body {
    Layer A: Door-Opening Video (sits paused at closed frame 0 until clicked)
    ========================================================================== */
 
+/* ==========================================================================
+   Layer A: Seamless Ornate Temple Door Halves (GPU split-slide)
+   Zero black frames on iOS Safari / WhatsApp in-app browser / 4G.
+   ========================================================================== */
+
 .video-layer {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 4;
   overflow: hidden;
-  background-color: var(--color-wood-dark);
-  opacity: 1;
-  transition: opacity 0.45s var(--ease-cinematic);
-}
-
-.scene-frame[data-state='zooming'] .video-layer,
-.scene-frame[data-state='revealed'] .video-layer {
-  opacity: 0;
   pointer-events: none;
+  background: transparent;
 }
 
 .scene-frame[data-state='revealed'] .video-layer {
   visibility: hidden;
 }
 
-.door-poster,
-.door-video {
+.door-half {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  transition: transform 1.28s cubic-bezier(0.38, 0.04, 0.22, 1);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.door-half img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -145,44 +154,45 @@ body {
   -webkit-user-drag: none;
 }
 
-.door-poster {
-  z-index: 1;
+/* Subpixel overlap at center seam (50.19% on source artwork) prevents any hairline gap */
+.door-half--left {
+  -webkit-clip-path: inset(0% 49.6% 0% 0%);
+  clip-path: inset(0% 49.6% 0% 0%);
 }
 
-.door-video {
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 0.18s linear;
+.door-half--right {
+  -webkit-clip-path: inset(0% 0% 0% 50.0%);
+  clip-path: inset(0% 0% 0% 50.0%);
 }
 
-.video-layer.is-video-ready .door-video {
-  opacity: 1;
+.scene-frame[data-state='opening'] .door-half--left,
+.scene-frame[data-state='zooming'] .door-half--left,
+.scene-frame[data-state='revealed'] .door-half--left {
+  transform: translate3d(-53%, 0, 0);
+}
+
+.scene-frame[data-state='opening'] .door-half--right,
+.scene-frame[data-state='zooming'] .door-half--right,
+.scene-frame[data-state='revealed'] .door-half--right {
+  transform: translate3d(53%, 0, 0);
 }
 
 /* ==========================================================================
    Layer B: Inner Temple Stage (Background + Typography)
-   Masked cleanly via clip-path to the widening slit of the real video doors!
+   Always rendered unclipped behind the parting doors — never flashes black!
    ========================================================================== */
 
 .inner-stage {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 2;
   overflow: hidden;
   pointer-events: none;
-  /* Starts fully closed at center seam (full 0%–100% height matches horizontal split video) */
-  clip-path: inset(0% 50% 0% 50%);
-  will-change: clip-path;
 }
 
 .scene-frame[data-state='zooming'] .inner-stage,
 .scene-frame[data-state='revealed'] .inner-stage {
-  clip-path: inset(0% 0% 0% 0%);
   pointer-events: auto;
-}
-
-.scene-frame[data-state='revealed'] .inner-stage {
-  will-change: auto;
 }
 
 /* Warm morning temple sky matching the supplied reference */
@@ -330,7 +340,7 @@ body {
   z-index: 3;
   left: 50%;
   top: 15.5%;
-  width: 72%;
+  width: 75%;
   height: 32%;
   transform: translate3d(-50%, 0, 0) scale(0.92);
   transform-origin: 50% 50%;
@@ -383,14 +393,15 @@ body {
 
 .couple-name {
   display: block;
+  width: 100%;
   font-family: var(--font-display);
-  font-size: clamp(22px, 6.7cqw, 44px);
+  font-size: clamp(19px, 6.4cqw, 44px);
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: 0.01em;
   color: #4f1a18;
   text-shadow: 0 1px 14px rgba(255, 248, 232, 0.82);
-  white-space: nowrap;
+  padding-inline: 2px;
 }
 
 .couple-weds {

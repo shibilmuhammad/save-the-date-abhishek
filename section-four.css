@@ -14,8 +14,6 @@
   overflow: hidden;
   background-color: #1c0703;
   scroll-snap-align: start;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 100dvh;
 }
 
 .wedding-ambient {
@@ -50,7 +48,8 @@
 
 @media (max-width: 768px), (max-aspect-ratio: 4 / 5) {
   .wedding-stage {
-    width: 100vw;
+    width: 100%;
+    max-width: 100%;
     min-height: 100dvh;
     box-shadow: none;
   }
@@ -124,18 +123,17 @@
   position: relative;
   z-index: 3;
   width: 88%;
-  padding: 6.5cqw 0 11cqw;
+  padding: max(9cqw, 38px) 0 11cqw;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-/* Smooth staggered scroll-reveal */
+/* Smooth staggered scroll-reveal (no permanent will-change to avoid iOS Safari glyph clipping) */
 .w-reveal {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
-  will-change: opacity, transform;
   transition:
     opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
@@ -145,32 +143,36 @@
 .w-reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  will-change: auto;
 }
 
 /* Header block */
 .w-title {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-size: clamp(32px, 9cqw, 48px);
+  font-size: clamp(30px, 8.8cqw, 48px);
   font-weight: 500;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: 0.015em;
   color: #5b3822;
 }
 
 .w-subtitle {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   font-size: clamp(13px, 3.35cqw, 16.5px);
   font-style: italic;
   font-weight: 500;
   line-height: 1.44;
   color: #70523c;
-  max-width: 84%;
-  text-wrap: balance;
+  max-width: 96%;
   margin-top: 2cqw;
 }
 
 .w-location-label {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   font-size: clamp(8px, 2cqw, 10px);
   font-weight: 500;
@@ -181,10 +183,12 @@
 }
 
 .w-location-name {
+  width: 100%;
+  padding-inline: 4px;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   font-size: clamp(20px, 5.2cqw, 26px);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.22;
   color: #461b18;
   margin-top: 0.6cqw;
 }
