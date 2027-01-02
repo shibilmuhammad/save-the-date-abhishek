@@ -348,45 +348,109 @@
   color: #f3ce7f;
 }
 
-/* Reception Venue block */
+/* Reception Venue block — luxury highlighted auditorium card */
 .rec-venue {
+  position: relative;
   width: 100%;
-  margin-top: 8.5cqw;
+  margin-top: 6.5cqw;
+  padding: 6.2cqw 5.5cqw 5.8cqw;
+  border-radius: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  background:
+    radial-gradient(ellipse 85% 58% at 50% 24%, rgba(232, 186, 88, 0.2) 0%, rgba(120, 22, 26, 0) 68%),
+    linear-gradient(168deg, rgba(112, 18, 22, 0.78) 0%, rgba(56, 7, 10, 0.88) 56%, rgba(82, 12, 16, 0.82) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(242, 206, 122, 0.62);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.48),
+    0 0 38px rgba(232, 186, 88, 0.24),
+    inset 0 1px 0 rgba(255, 236, 182, 0.36);
+}
+
+.rec-venue::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 15px;
+  border: 1px solid rgba(242, 206, 122, 0.24);
+  pointer-events: none;
+}
+
+.rec-venue-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.8cqw;
+  width: 72%;
+}
+
+.rec-venue-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(240, 204, 120, 0) 0%,
+    rgba(240, 204, 120, 0.65) 100%
+  );
+}
+
+.rec-venue-rule:last-child {
+  background: linear-gradient(
+    90deg,
+    rgba(240, 204, 120, 0.65) 0%,
+    rgba(240, 204, 120, 0) 100%
+  );
 }
 
 .rec-venue-label {
   font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(8.5px, 2.1cqw, 10.5px);
-  font-weight: 500;
-  letter-spacing: 0.24em;
+  font-size: clamp(8.5px, 2.05cqw, 10.5px);
+  font-weight: 600;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: rgba(238, 202, 130, 0.88);
+  color: #f4d38a;
+  white-space: nowrap;
 }
 
 .rec-venue-name {
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-size: clamp(23px, 6.2cqw, 33px);
+  font-size: clamp(27px, 7.2cqw, 38px);
   font-weight: 600;
-  line-height: 1.15;
-  color: #fdf6e7;
-  margin-top: 1.5cqw;
-  text-wrap: balance;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.58);
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  color: #fae3a8;
+  background: linear-gradient(180deg, #fff5d8 0%, #f1cb78 55%, #d6a242 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 2.6cqw;
+  filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.55));
+}
+
+.rec-venue-divider {
+  width: 24%;
+  height: 1px;
+  margin: 3.4cqw 0 2.8cqw;
+  background: linear-gradient(
+    90deg,
+    rgba(240, 204, 120, 0) 0%,
+    rgba(240, 204, 120, 0.72) 50%,
+    rgba(240, 204, 120, 0) 100%
+  );
 }
 
 .rec-venue-address {
   display: block;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-size: clamp(13.5px, 3.35cqw, 16.5px);
+  font-size: clamp(13.5px, 3.4cqw, 16.5px);
   font-weight: 500;
   line-height: 1.44;
-  color: rgba(246, 230, 196, 0.9);
-  max-width: 90%;
-  margin-top: 1.6cqw;
+  color: rgba(250, 236, 206, 0.94);
+  max-width: 92%;
   text-wrap: balance;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
 }
@@ -405,10 +469,10 @@
   align-items: center;
   justify-content: center;
   gap: 2.2cqw;
-  width: 88%;
+  width: 92%;
   max-width: 300px;
   min-height: 46px;
-  margin-top: 5.5cqw;
+  margin-top: 5cqw;
   padding: 3cqw 5.5cqw;
   border-radius: 999px;
   background: linear-gradient(180deg, #f0cc78 0%, #cb9a3b 100%);
